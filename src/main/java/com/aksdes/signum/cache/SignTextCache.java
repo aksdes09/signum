@@ -15,6 +15,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.Projection;
 import net.minecraft.client.renderer.ProjectionMatrixBuffer;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.blockentity.state.SignRenderState;
@@ -286,7 +287,7 @@ public final class SignTextCache {
 
 			try (FeatureRenderDispatcher.PreparedFrame frame = mc.gameRenderer.featureRenderDispatcher().prepareFrame(storage);
 					RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
-							() -> "Signum sign bake",
+							() -> "Signum sign bake", RenderPassLayouts.COLOR_DEPTH,
 							page.target().getColorTextureView(), Optional.empty(),
 							page.target().getDepthTextureView(), OptionalDouble.empty())) {
 				RenderSystem.bindDefaultUniforms(pass);
@@ -387,7 +388,7 @@ public final class SignTextCache {
 		Signum.LOGGER.debug("Sign atlas cleared ({})", reason);
 	}
 
-	/** Строки для экрана отладки F3. */
+	/** Строка для экрана отладки F3 (заголовок «Signum …» даёт группа). */
 	public String debugLine() {
 		int pageCount = 0;
 		for (AtlasPage page : this.pages) {
@@ -395,7 +396,7 @@ public final class SignTextCache {
 				pageCount++;
 			}
 		}
-		return "Signum: " + this.cells.size() + " cells, " + pageCount + "/" + this.maxPages + " pages "
+		return this.cells.size() + " cells, " + pageCount + "/" + this.maxPages + " pages "
 				+ this.atlasSize + "px x" + this.scale + ", " + this.quadsLastSecond + " quads/s, "
 				+ this.bakesLastSecond + " bakes/s" + Compat.shaderStatus();
 	}
