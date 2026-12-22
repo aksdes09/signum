@@ -1,5 +1,7 @@
 <div align="center">
  
+<img alt="Signum? icon" width="160" src="https://github.com/aksdes09/signum/blob/main/src/main/resources/assets/signum/icon.png?raw=true">
+ 
 # Signum?
  
 | Bakes each sign side's text into a texture-atlas cell once and then draws it as a single quad instead of re-laying-out the text and emitting two triangles per glyph every frame. |
